@@ -574,10 +574,14 @@
     </div>
 
     <div class="gallery-container load-fade-in delay-2">
-        <!-- ギャラリー画像（Lightbox対象・Lazy Load） -->
-        <img src="A75I4454_2.JPG" alt="Portfolio 1 - Ginyanma" class="gallery-img" loading="lazy">
-        <img src="A75I4007_2.JPG" alt="Portfolio 2 - Hagurotonbo" class="gallery-img" loading="lazy">
-        <img src="139A0465_Shashincho_2.JPG" alt="Portfolio 3 - Tentoumushi" class="gallery-img" loading="lazy">
+        <!-- 上段：ライブ・製品・生き物（ポートレート代替） -->
+        <img src="0O8A4858.jpg" alt="Portfolio 1 - Live" class="gallery-img" loading="lazy">
+        <img src="A75I2342.jpg" alt="Portfolio 2 - Trope Anthracite" class="gallery-img" loading="lazy">
+        <img src="139A6280.jpg" alt="Portfolio 3 - Cat Portrait" class="gallery-img" loading="lazy">
+        <!-- 下段：昆虫3枚 -->
+        <img src="A75I4454_2.JPG" alt="Portfolio 4 - Ginyanma" class="gallery-img" loading="lazy">
+        <img src="A75I4007_2.JPG" alt="Portfolio 5 - Hagurotonbo" class="gallery-img" loading="lazy">
+        <img src="139A0465_Shashincho_2.JPG" alt="Portfolio 6 - Tentoumushi" class="gallery-img" loading="lazy">
     </div>
 
     <div class="links-container load-fade-in delay-3">
@@ -758,8 +762,8 @@
                     <label for="contact-category" class="form-label">ご依頼・ご相談の種類 <span class="badge-required">必須</span></label>
                     <select id="contact-category" name="category" class="form-select" required>
                         <option value="" disabled selected>選択してください</option>
-                        <option value="写真撮影のご依頼">写真撮影のご依頼</option>
-                        <option value="ギターレコーディングのご依頼">ギターレコーディングのご依頼</option>
+                        <option value="写真撮影のご依頼">写真撮影の依頼</option>
+                        <option value="ギターレコーディングのご依頼">ギターレコーディングの依頼</option>
                         <option value="その他制作・ご相談">その他制作・ご相談（動画・MIX・塗装等・他）</option>
                     </select>
                 </div>
@@ -771,7 +775,7 @@
 
                 <div class="form-group">
                     <label for="contact-message" class="form-label">ご相談内容・イメージ <span class="badge-required">必須</span></label>
-                    <textarea id="contact-message" name="message" class="form-textarea" placeholder="詳細なご依頼内容や用途、納期のご希望など、お気軽にご記入ください。" required></textarea>
+                    <textarea id="contact-message" name="message" class="form-textarea" placeholder="内容や用途、納期のご希望など、未定の部分があってもお気軽にご記入ください。" required></textarea>
                 </div>
 
                 <button type="submit" id="contact-submit" class="form-submit-btn">送信する</button>
@@ -870,7 +874,7 @@
                             });
                             contactSubmit.style.display = 'none';
 
-                            contactStatus.innerHTML = 'お問い合わせありがとうございます。<br>送信が完了しました。内容を確認のうえ、通常2〜3日以内にご返信いたします。';
+                            contactStatus.innerHTML = 'お問い合わせありがとうございます。<br>送信が完了しました。内容を確認のうえ、通常2〜3日以内にご返信いたします。<br><span style="font-size: 0.75rem; color: #aaaaaa;">（※自動返信メールは送信されません）</span>';
                             contactStatus.className = 'form-status success';
                             contactForm.reset();
                         } else {
