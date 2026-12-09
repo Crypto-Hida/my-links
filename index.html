@@ -149,17 +149,15 @@
         /* --- Lightbox（拡大表示）用CSS --- */
         .lightbox {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
+            inset: 0;
+            width: 100%;
             height: 100vh;
+            height: 100dvh;
             background-color: rgba(0, 0, 0, 0.92);
             display: flex;
-            flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 14px;
-            padding: 20px;
+            padding: 20px 20px 76px 20px;
             box-sizing: border-box;
             z-index: 1000;
             opacity: 0;
@@ -173,7 +171,9 @@
         }
         .lightbox img {
             max-width: 95%;
-            max-height: 78vh;
+            max-height: 100%;
+            width: auto;
+            height: auto;
             object-fit: contain;
             box-shadow: 0 10px 30px rgba(0,0,0,0.8);
             transform: scale(0.95);
@@ -183,12 +183,23 @@
             transform: scale(1);
         }
         .lightbox-caption {
-            color: #dddddd;
+            position: absolute;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1002;
+            color: #ffffff;
+            background-color: rgba(0, 0, 0, 0.72);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            padding: 8px 16px;
+            border-radius: 999px;
             font-size: 0.85rem;
             text-align: center;
-            line-height: 1.5;
-            max-width: 90%;
+            line-height: 1.4;
+            max-width: 88vw;
+            width: max-content;
             margin: 0;
+            box-sizing: border-box;
         }
         .lightbox-caption:empty {
             display: none;
@@ -866,9 +877,10 @@
             // ギャラリー画像がタップされた時、モーダルを開く
             galleryImgs.forEach(img => {
                 img.addEventListener('click', () => {
-                    lightboxImg.src = img.src; // タップした画像のURLをモーダルに渡す
-                    lightboxCaption.textContent = img.dataset.caption || ''; // キャプションを渡す
-                    lightbox.classList.add('active'); // モーダルを表示
+                    lightboxImg.src = img.src;
+                    const captionText = img.getAttribute('data-caption') || img.getAttribute('alt') || '';
+                    lightboxCaption.textContent = captionText;
+                    lightbox.classList.add('active');
                 });
             });
 
