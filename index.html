@@ -155,8 +155,12 @@
             height: 100vh;
             background-color: rgba(0, 0, 0, 0.92);
             display: flex;
+            flex-direction: column;
             align-items: center;
             justify-content: center;
+            gap: 14px;
+            padding: 20px;
+            box-sizing: border-box;
             z-index: 1000;
             opacity: 0;
             pointer-events: none;
@@ -169,7 +173,7 @@
         }
         .lightbox img {
             max-width: 95%;
-            max-height: 85vh;
+            max-height: 78vh;
             object-fit: contain;
             box-shadow: 0 10px 30px rgba(0,0,0,0.8);
             transform: scale(0.95);
@@ -177,6 +181,17 @@
         }
         .lightbox.active img {
             transform: scale(1);
+        }
+        .lightbox-caption {
+            color: #dddddd;
+            font-size: 0.85rem;
+            text-align: center;
+            line-height: 1.5;
+            max-width: 90%;
+            margin: 0;
+        }
+        .lightbox-caption:empty {
+            display: none;
         }
         .lightbox-close {
             position: absolute;
@@ -583,13 +598,13 @@
 
     <div class="gallery-container load-fade-in delay-2">
         <!-- 上段：昆虫3枚 -->
-        <img src="A75I4454_2.JPG" alt="Portfolio 1 - Ginyanma" class="gallery-img" loading="lazy">
-        <img src="A75I4007_2.JPG" alt="Portfolio 2 - Hagurotonbo" class="gallery-img" loading="lazy">
-        <img src="139A0465_Shashincho_2.JPG" alt="Portfolio 3 - Tentoumushi" class="gallery-img" loading="lazy">
+        <img src="A75I4454_2.JPG" alt="Portfolio 1 - Ginyanma" class="gallery-img" data-caption="ギンヤンマ 飛翔" loading="lazy">
+        <img src="A75I4007_2.JPG" alt="Portfolio 2 - Hagurotonbo" class="gallery-img" data-caption="ハグロトンボ" loading="lazy">
+        <img src="139A0465_Shashincho_2.JPG" alt="Portfolio 3 - Tentoumushi" class="gallery-img" data-caption="紅葉とテントウムシ（マクロ）" loading="lazy">
         <!-- 下段：生き物・製品・ライブ -->
-        <img src="139A6280.jpg" alt="Portfolio 4 - Cat Portrait" class="gallery-img" loading="lazy">
-        <img src="A75I2342.jpg" alt="Portfolio 5 - Trope Anthracite" class="gallery-img" loading="lazy">
-        <img src="A75I8666.jpg" alt="Portfolio 6 - Live" class="gallery-img" loading="lazy">
+        <img src="139A6280.jpg" alt="Portfolio 4 - Cat Portrait" class="gallery-img" data-caption="Cat Portrait" loading="lazy">
+        <img src="A75I2342.jpg" alt="Portfolio 5 - Trope Anthracite" class="gallery-img" data-caption='Trope "Anthracite" 製品撮影' loading="lazy">
+        <img src="A75I8666.jpg" alt="Portfolio 6 - Live" class="gallery-img" data-caption="UNIDOL 2026 Fresh in KANTO" loading="lazy">
     </div>
 
     <!-- 上部：主要ポートフォリオ・販売リンク（3つに厳選） -->
@@ -814,6 +829,7 @@
     <div id="lightbox" class="lightbox">
         <i class="fa-solid fa-xmark lightbox-close"></i>
         <img id="lightbox-img" src="" alt="Enlarged Image">
+        <p id="lightbox-caption" class="lightbox-caption"></p>
     </div>
 
     <!-- JavaScript領域（スクロール検知 ＆ Lightbox制御 ＆ フォーム送信制御） -->
@@ -844,12 +860,14 @@
             // 2. Lightbox（拡大表示）の制御処理
             const lightbox = document.getElementById('lightbox');
             const lightboxImg = document.getElementById('lightbox-img');
+            const lightboxCaption = document.getElementById('lightbox-caption');
             const galleryImgs = document.querySelectorAll('.gallery-img');
 
             // ギャラリー画像がタップされた時、モーダルを開く
             galleryImgs.forEach(img => {
                 img.addEventListener('click', () => {
                     lightboxImg.src = img.src; // タップした画像のURLをモーダルに渡す
+                    lightboxCaption.textContent = img.dataset.caption || ''; // キャプションを渡す
                     lightbox.classList.add('active'); // モーダルを表示
                 });
             });
