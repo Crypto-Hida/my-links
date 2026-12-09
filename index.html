@@ -76,6 +76,91 @@
             animation: crossfade 40s infinite;
         }
         .bg-slideshow img:nth-child(1) { animation-delay: 0s; }
+        .bg-slideshow img:nth-child(2) { animation-delay**前置き**
+先ほどは不要なエラー応答が続いてしまい、大変失礼いたしました。お送りいただいた最新の `index.html` の構成を一切崩さず、History欄の先頭へ「UNIDOL 2026-27 Winter」の項目を追加した完成版コードをご用意しました。
+
+**結論**
+以下のコード全体をコピーして、お手元の `index.html` にそのまま上書き保存してください。変更箇所はHistory欄の先頭4行の追加のみです。
+
+```html
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="[https://www.googletagmanager.com/gtag/js?id=GTM-5Q96KF8Z](https://www.googletagmanager.com/gtag/js?id=GTM-5Q96KF8Z)"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'GTM-5Q96KF8Z');
+    </script>
+    
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>クリプトHida / 緋朶 - Info</title>
+
+    <!-- OGP（SNSシェア時のサムネイル・タイトル設定） -->
+    <meta property="og:title" content="クリプトHida / 緋朶 - Info">
+    <meta property="og:description" content="Photographer / Multi-creator. 物質と光を横断するマルチクリエイターのポートフォリオ・案内サイト。">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="[https://crypto-hida-info.vercel.app/](https://crypto-hida-info.vercel.app/)">
+    <meta property="og:image" content="[https://crypto-hida-info.vercel.app/ogp.jpg](https://crypto-hida-info.vercel.app/ogp.jpg)">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="クリプトHida / 緋朶 - Info">
+    <meta name="twitter:description" content="Photographer / Multi-creator.">
+    <meta name="twitter:image" content="[https://crypto-hida-info.vercel.app/ogp.jpg](https://crypto-hida-info.vercel.app/ogp.jpg)">
+    
+    <!-- アイコンフォント（FontAwesome） -->
+    <link rel="stylesheet" href="[https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css](https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css)">
+    
+    <style>
+        :root {
+            --bg-color: #121212;
+            --text-color: #f5f5f5;
+            --primary-btn: #ffffff;
+            --primary-btn-text: #000000;
+            --secondary-btn: #2a2a2a;
+            --secondary-btn-hover: #3a3a3a;
+        }
+        
+        html {
+            background-color: var(--bg-color);
+        }
+
+        body {
+            background-color: transparent;
+            color: var(--text-color);
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 0;
+            padding: 40px 20px;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* --- 背景スライドショー --- */
+        .bg-slideshow {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            background-color: var(--bg-color); 
+        }
+        .bg-slideshow img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            animation: crossfade 40s infinite;
+        }
+        .bg-slideshow img:nth-child(1) { animation-delay: 0s; }
         .bg-slideshow img:nth-child(2) { animation-delay: 8s; }
         .bg-slideshow img:nth-child(3) { animation-delay: 16s; }
         .bg-slideshow img:nth-child(4) { animation-delay: 24s; }
@@ -620,13 +705,13 @@
 
     <!-- 上部：主要ポートフォリオ・販売リンク（3つに厳選） -->
     <div class="links-container load-fade-in delay-3">
-        <a href="https://instagram.com/crypto_hida_photo" class="link-btn primary" target="_blank" rel="noopener noreferrer">
+        <a href="[https://instagram.com/crypto_hida_photo](https://instagram.com/crypto_hida_photo)" class="link-btn primary" target="_blank" rel="noopener noreferrer">
             <i class="fa-brands fa-instagram"></i>Instagram (Photography Portfolio)
         </a>
-        <a href="https://pixta.jp/@crypto_hida_photo" class="link-btn secondary" target="_blank" rel="noopener noreferrer">
+        <a href="[https://pixta.jp/@crypto_hida_photo](https://pixta.jp/@crypto_hida_photo)" class="link-btn secondary" target="_blank" rel="noopener noreferrer">
             <i class="fa-solid fa-cart-shopping"></i>PIXTA (Photo Store)
         </a>
-        <a href="https://youtube.com/@Crypto_Hida_guitar" class="link-btn secondary" target="_blank" rel="noopener noreferrer">
+        <a href="[https://youtube.com/@Crypto_Hida_guitar](https://youtube.com/@Crypto_Hida_guitar)" class="link-btn secondary" target="_blank" rel="noopener noreferrer">
             <i class="fa-brands fa-youtube"></i>YouTube (Music, Main)
         </a>
     </div>
@@ -639,6 +724,10 @@
     <h2 class="section-title fade-in">History</h2>
     <p class="section-note fade-in">※公開可能な主な実績・活動の一部を掲載しています。</p>
     <ul class="timeline">
+        <li class="fade-in">
+            <div class="timeline-date">2026.12</div>
+            <div class="timeline-content">「UNIDOL 2026-27 Winter 関東予選」公式カメラマンとして参加。</div>
+        </li>
         <li class="fade-in">
             <div class="timeline-date">2026.10</div>
             <div class="timeline-content">「UNIDOL 2026 Fresh in KANTO」公式カメラマンとして参加。</div>
@@ -768,7 +857,7 @@
     <details class="guideline-accordion fade-in" open>
         <summary>ご依頼・お問い合わせフォーム</summary>
         <div class="accordion-content">
-            <form id="contact-form" class="contact-form" action="https://formspree.io/f/mljbkrop" method="POST">
+            <form id="contact-form" class="contact-form" action="[https://formspree.io/f/mljbkrop](https://formspree.io/f/mljbkrop)" method="POST">
                 <!-- 迷惑メール対策用の隠し項目 -->
                 <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
 
@@ -815,19 +904,19 @@
     <!-- 下部：専門記事メディア・日常SNSリンク（5つ） -->
     <h2 class="section-title fade-in">Articles & Other SNS</h2>
     <div class="links-container fade-in" style="margin-bottom: 32px;">
-        <a href="https://crypto-hida.hatenablog.com" class="link-btn secondary" target="_blank" rel="noopener noreferrer">
+        <a href="[https://crypto-hida.hatenablog.com](https://crypto-hida.hatenablog.com)" class="link-btn secondary" target="_blank" rel="noopener noreferrer">
             <i class="fa-solid fa-guitar"></i>Blog (HOTEI Model guitar research)
         </a>
-        <a href="https://note.com/crypto_hida" class="link-btn secondary" target="_blank" rel="noopener noreferrer">
+        <a href="[https://note.com/crypto_hida](https://note.com/crypto_hida)" class="link-btn secondary" target="_blank" rel="noopener noreferrer">
             <i class="fa-solid fa-pen-nib"></i>note
         </a>
-        <a href="https://instagram.com/crypto_hida" class="link-btn secondary" target="_blank" rel="noopener noreferrer">
+        <a href="[https://instagram.com/crypto_hida](https://instagram.com/crypto_hida)" class="link-btn secondary" target="_blank" rel="noopener noreferrer">
             <i class="fa-brands fa-instagram"></i>Instagram (Daily)
         </a>
-        <a href="https://x.com/CryptoHida" class="link-btn secondary" target="_blank" rel="noopener noreferrer">
+        <a href="[https://x.com/CryptoHida](https://x.com/CryptoHida)" class="link-btn secondary" target="_blank" rel="noopener noreferrer">
             <i class="fa-brands fa-x-twitter"></i>X (Daily Life & Thoughts)
         </a>
-        <a href="https://youtube.com/@Crypto_Hida" class="link-btn secondary" target="_blank" rel="noopener noreferrer">
+        <a href="[https://youtube.com/@Crypto_Hida](https://youtube.com/@Crypto_Hida)" class="link-btn secondary" target="_blank" rel="noopener noreferrer">
             <i class="fa-brands fa-youtube"></i>YouTube (Sub)
         </a>
     </div>
