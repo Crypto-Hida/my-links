@@ -587,6 +587,44 @@
                 transform: translateY(0);
             }
         }
+
+        /* --- 第1段階：タブレット・小型PC向け（画面幅768px以上） --- */
+        @media (min-width: 768px) {
+            .gallery-container,
+            .links-container,
+            .section-title,
+            .section-note,
+            .profile-text,
+            .timeline,
+            details.guideline-accordion,
+            .contact-note {
+                max-width: 680px;
+            }
+
+            .gallery-container {
+                gap: 12px;
+            }
+
+            .links-container {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 14px;
+            }
+
+            .link-btn {
+                font-size: 0.92rem;
+                padding: 15px 12px;
+            }
+        }
+
+        /* --- 第2段階：パソコン向け（画面幅900px以上） --- */
+        @media (min-width: 900px) {
+            .gallery-container {
+                max-width: 960px;
+                grid-template-columns: repeat(6, 1fr);
+                gap: 12px;
+            }
+        }
     </style>
 </head>
 <body>
@@ -618,13 +656,10 @@
         <img src="A75I8666.jpg" alt="Portfolio 6 - Live" class="gallery-img" data-caption="UNIDOL 2026 Fresh（ライブ撮影）" loading="lazy">
     </div>
 
-    <!-- 上部：主要ポートフォリオ・販売リンク（3つに厳選） -->
+    <!-- 上部：主要ポートフォリオ（2つに厳選） -->
     <div class="links-container load-fade-in delay-3">
         <a href="https://instagram.com/crypto_hida_photo" class="link-btn primary" target="_blank" rel="noopener noreferrer">
             <i class="fa-brands fa-instagram"></i>Instagram (Photography Portfolio)
-        </a>
-        <a href="https://pixta.jp/@crypto_hida_photo" class="link-btn secondary" target="_blank" rel="noopener noreferrer">
-            <i class="fa-solid fa-cart-shopping"></i>PIXTA (Photo Store)
         </a>
         <a href="https://youtube.com/@Crypto_Hida_guitar" class="link-btn secondary" target="_blank" rel="noopener noreferrer">
             <i class="fa-brands fa-youtube"></i>YouTube (Music, Main)
@@ -696,7 +731,7 @@
 
             <div class="guideline-block">
                 <h3 class="guideline-heading">1案件目安</h3>
-                <p class="price-highlight">¥8,000〜¥20,000前後 ＋ 交通費 <span>＋ 交通費</span></p>
+                <p class="price-highlight">¥8,000〜¥20,000前後 <span>＋ 交通費</span></p>
                 <p class="note">※拘束時間や納品枚数等によって変動（要相談）</p>
             </div>
             
@@ -812,9 +847,12 @@
         ※フォームのほか、SNS（X / Instagram）のDMからもご連絡いただけます。
     </p>
 
-    <!-- 下部：専門記事メディア・日常SNSリンク（5つ） -->
-    <h2 class="section-title fade-in">Articles & Other SNS</h2>
+    <!-- 下部：ストア・専門記事メディア・日常SNSリンク（6つ） -->
+    <h2 class="section-title fade-in">Store, Articles & Other SNS</h2>
     <div class="links-container fade-in" style="margin-bottom: 32px;">
+        <a href="https://pixta.jp/@crypto_hida_photo" class="link-btn secondary" target="_blank" rel="noopener noreferrer">
+            <i class="fa-solid fa-cart-shopping"></i>PIXTA (Photo Store)
+        </a>
         <a href="https://crypto-hida.hatenablog.com" class="link-btn secondary" target="_blank" rel="noopener noreferrer">
             <i class="fa-solid fa-guitar"></i>Blog (HOTEI Model guitar research)
         </a>
