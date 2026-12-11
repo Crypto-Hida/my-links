@@ -157,6 +157,9 @@
         }
 
         /* 鑑賞モード有効時の表示切替 */
+        body.bg-view-mode {
+            cursor: pointer;
+        }
         body.bg-view-mode .bg-slideshow .overlay {
             opacity: 0;
         }
@@ -1077,7 +1080,7 @@
                 });
             }
 
-            // 4. 背景スライドショー制御 ＆ 鑑賞モード（C改案）
+            // 4. 背景スライドショー制御 ＆ 鑑賞モード（C改案＋左右クリック・スワイプ対応）
             const bgImages = document.querySelectorAll('.bg-slideshow img');
             const bgToggleBtn = document.getElementById('bg-view-toggle');
             const bgPrevBtn = document.getElementById('bg-prev');
@@ -1157,6 +1160,54 @@
                         showBgSlide(currentBgIndex - 1);
                         resetBgTimer();
                     }
+                });
+
+                // 画面クリック（左1/3で前へ・右2/3で次へ）＆ スワイプでの写真切替
+                let touchStartX = 0;
+                let touchStartY = 0;
+                let justSwiped = false;
+
+                document.addEventListener('touchstart', (event) => {
+                    if (!document.body.classList.contains('bg-view-mode')) return;
+                    if (event.target.closest('.bg-controls')) return;
+                    if (event.touches.length !== 1) return;
+
+                    touchStartX = event.touches[0].clientX;
+                    touchStartY = event.touches[0].clientY;
+                }, { passive: true });
+
+                document.addEventListener('touchend', (event) => {
+                    if (!document.body.classList.contains('bg-view-mode')) return;
+                    if (event.target.closest('.bg-controls')) return;
+                    if (event.changedTouches.length !== 1) return;
+
+                    const diffX = event.changedTouches[0].clientX - touchStartX;
+                    const diffY = event.changedTouches[0].clientY - touchStartY;
+                    const swipeThreshold = 40; // 40px以上の横移動でスワイプ判定
+
+                    if (Math.abs(diffX) >= swipeThreshold && Math.abs(diffX) > Math.abs(diffY)) {
+                        justSwiped = true;
+                        if (diffX < 0) {
+                            showBgSlide(currentBgIndex + 1); // 左スワイプで次へ
+                        } else {
+                            showBgSlide(currentBgIndex - 1); // 右スワイプで前へ
+                        }
+                        resetBgTimer();
+                        setTimeout(() => { justSwiped = false; }, 350);
+                    }
+                }, { passive: true });
+
+                document.addEventListener('click', (event) => {
+                    if (!document.body.classList.contains('bg-view-mode')) return;
+                    if (event.target.closest('.bg-controls')) return;
+                    if (justSwiped) return;
+
+                    if (event.clientX < window.innerWidth / 3) {
+                        showBgSlide(currentBgIndex - 1); // 画面の左1/3クリックで前へ
+                    } else {
+                        showBgSlide(currentBgIndex + 1); // 画面の右2/3クリックで次へ
+                    }
+                    resetBgTimer();
                 });
             }
         });
