@@ -255,8 +255,13 @@
             box-shadow: 0 2px 4px rgba(0,0,0,0.6);
         }
         .primary {
-            background-color: var(--primary-btn);
-            color: var(--primary-btn-text);
+            background-color: rgba(28, 28, 28, 0.85);
+            color: var(--text-color);
+            border: 1px solid rgba(255, 255, 255, 0.55);
+        }
+        .primary:hover {
+            background-color: rgba(45, 45, 45, 0.95);
+            border: 1px solid rgba(255, 255, 255, 0.85);
         }
         .secondary {
             background-color: rgba(42, 42, 42, 0.7); 
@@ -620,9 +625,9 @@
         /* --- 第2段階：パソコン向け（画面幅900px以上） --- */
         @media (min-width: 900px) {
             .gallery-container {
-                max-width: 960px;
+                max-width: 1140px;
                 grid-template-columns: repeat(6, 1fr);
-                gap: 12px;
+                gap: 14px;
             }
         }
     </style>
@@ -661,7 +666,7 @@
         <a href="https://instagram.com/crypto_hida_photo" class="link-btn primary" target="_blank" rel="noopener noreferrer">
             <i class="fa-brands fa-instagram"></i>Instagram (Photography Portfolio)
         </a>
-        <a href="https://youtube.com/@Crypto_Hida_guitar" class="link-btn secondary" target="_blank" rel="noopener noreferrer">
+        <a href="https://youtube.com/@Crypto_Hida_guitar" class="link-btn primary" target="_blank" rel="noopener noreferrer">
             <i class="fa-brands fa-youtube"></i>YouTube (Music, Main)
         </a>
     </div>
