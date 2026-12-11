@@ -63,7 +63,7 @@
             width: 100vw;
             height: 100vh;
             z-index: -1;
-            background-color: var(--bg-color); 
+            background-color: var(--bg-color);
         }
         .bg-slideshow img {
             position: absolute;
@@ -73,29 +73,102 @@
             height: 100%;
             object-fit: cover;
             opacity: 0;
-            animation: crossfade 40s infinite;
+            transition: opacity 1.2s ease-in-out;
         }
-        .bg-slideshow img:nth-child(1) { animation-delay: 0s; }
-        .bg-slideshow img:nth-child(2) { animation-delay: 8s; }
-        .bg-slideshow img:nth-child(3) { animation-delay: 16s; }
-        .bg-slideshow img:nth-child(4) { animation-delay: 24s; }
-        .bg-slideshow img:nth-child(5) { animation-delay: 32s; }
-
+        .bg-slideshow img.active {
+            opacity: 1;
+        }
         .bg-slideshow .overlay {
             position: absolute;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            background-color: rgba(18, 18, 18, 0.85); 
+            background-color: rgba(18, 18, 18, 0.85);
+            transition: opacity 0.6s ease;
         }
 
-        @keyframes crossfade {
-            0% { opacity: 0; }
-            8% { opacity: 1; }
-            20% { opacity: 1; }
-            28% { opacity: 0; }
-            100% { opacity: 0; }
+        /* --- 背景鑑賞モード（C改案） --- */
+        .bg-view-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 900;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background-color: rgba(24, 24, 24, 0.65);
+            color: #dddddd;
+            font-size: 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(6px);
+            transition: all 0.3s ease;
+        }
+        .bg-view-toggle:hover {
+            background-color: rgba(45, 45, 45, 0.9);
+            border-color: rgba(255, 255, 255, 0.5);
+            color: #ffffff;
+        }
+        .bg-view-nav {
+            position: fixed;
+            bottom: 28px;
+            left: 50%;
+            transform: translateX(-50%) translateY(12px);
+            z-index: 900;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 8px 14px;
+            border-radius: 999px;
+            background-color: rgba(18, 18, 18, 0.72);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(8px);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+        .bg-nav-btn {
+            background: transparent;
+            border: none;
+            color: #ffffff;
+            font-size: 0.95rem;
+            cursor: pointer;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.2s ease;
+        }
+        .bg-nav-btn:hover {
+            background-color: rgba(255, 255, 255, 0.15);
+        }
+        .bg-nav-counter {
+            font-size: 0.85rem;
+            font-family: monospace;
+            color: #dddddd;
+            min-width: 36px;
+            text-align: center;
+        }
+
+        /* 鑑賞モード有効時の表示切替 */
+        body.bg-view-mode .bg-slideshow .overlay {
+            opacity: 0;
+        }
+        body.bg-view-mode > *:not(.bg-slideshow):not(.bg-controls):not(.lightbox) {
+            opacity: 0 !important;
+            pointer-events: none !important;
+            transition: opacity 0.45s ease;
+        }
+        body.bg-view-mode .bg-view-nav {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateX(-50%) translateY(0);
         }
 
         /* --- プロフィール --- */
@@ -635,12 +708,28 @@
 <body>
 
     <div class="bg-slideshow">
-        <img src="bg1.jpg" alt="Background 1">
+        <img src="bg1.jpg" alt="Background 1" class="active">
         <img src="bg2.JPG" alt="Background 2">
         <img src="bg3.jpg" alt="Background 3">
         <img src="bg4.jpg" alt="Background 4">
         <img src="bg5.jpg" alt="Background 5">
         <div class="overlay"></div>
+    </div>
+
+    <!-- 背景鑑賞モード用コントロール（C改案） -->
+    <div class="bg-controls">
+        <button type="button" id="bg-view-toggle" class="bg-view-toggle" aria-label="背景写真を鑑賞する" title="背景写真を鑑賞する">
+            <i class="fa-regular fa-image"></i>
+        </button>
+        <div class="bg-view-nav" aria-hidden="true">
+            <button type="button" id="bg-prev" class="bg-nav-btn" aria-label="前の背景写真">
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            <span id="bg-counter" class="bg-nav-counter">1 / 5</span>
+            <button type="button" id="bg-next" class="bg-nav-btn" aria-label="次の背景写真">
+                <i class="fa-solid fa-chevron-right"></i>
+            </button>
+        </div>
     </div>
 
     <div class="profile-container load-fade-in delay-1">
@@ -886,7 +975,7 @@
         <p id="lightbox-caption" class="lightbox-caption"></p>
     </div>
 
-    <!-- JavaScript領域（スクロール検知 ＆ Lightbox制御 ＆ フォーム送信制御） -->
+    <!-- JavaScript領域（スクロール検知 ＆ Lightbox制御 ＆ フォーム送信制御 ＆ 背景鑑賞制御） -->
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             // 1. スクロール検知によるフェードイン処理
@@ -984,6 +1073,89 @@
                         contactStatus.className = 'form-status error';
                         contactSubmit.disabled = false;
                         contactSubmit.textContent = '送信する';
+                    }
+                });
+            }
+
+            // 4. 背景スライドショー制御 ＆ 鑑賞モード（C改案）
+            const bgImages = document.querySelectorAll('.bg-slideshow img');
+            const bgToggleBtn = document.getElementById('bg-view-toggle');
+            const bgPrevBtn = document.getElementById('bg-prev');
+            const bgNextBtn = document.getElementById('bg-next');
+            const bgCounter = document.getElementById('bg-counter');
+            const bgNav = document.querySelector('.bg-view-nav');
+
+            if (bgImages.length > 0 && bgToggleBtn) {
+                let currentBgIndex = 0;
+                const slideIntervalMs = 8000; // 8秒ごとに自動切替
+                let bgTimer = null;
+
+                const showBgSlide = (index) => {
+                    bgImages[currentBgIndex].classList.remove('active');
+                    currentBgIndex = (index + bgImages.length) % bgImages.length;
+                    bgImages[currentBgIndex].classList.add('active');
+                    if (bgCounter) {
+                        bgCounter.textContent = `${currentBgIndex + 1} / ${bgImages.length}`;
+                    }
+                };
+
+                const resetBgTimer = () => {
+                    if (bgTimer) clearInterval(bgTimer);
+                    bgTimer = setInterval(() => {
+                        showBgSlide(currentBgIndex + 1);
+                    }, slideIntervalMs);
+                };
+
+                // 自動スライド開始
+                resetBgTimer();
+
+                // 鑑賞モードのオン・オフ切替
+                const toggleBgViewMode = (forceState) => {
+                    const isActive = typeof forceState === 'boolean'
+                        ? document.body.classList.toggle('bg-view-mode', forceState)
+                        : document.body.classList.toggle('bg-view-mode');
+
+                    const icon = bgToggleBtn.querySelector('i');
+                    if (isActive) {
+                        icon.className = 'fa-solid fa-xmark';
+                        bgToggleBtn.setAttribute('aria-label', 'サイト表示に戻る');
+                        bgToggleBtn.setAttribute('title', 'サイト表示に戻る');
+                        if (bgNav) bgNav.setAttribute('aria-hidden', 'false');
+                    } else {
+                        icon.className = 'fa-regular fa-image';
+                        bgToggleBtn.setAttribute('aria-label', '背景写真を鑑賞する');
+                        bgToggleBtn.setAttribute('title', '背景写真を鑑賞する');
+                        if (bgNav) bgNav.setAttribute('aria-hidden', 'true');
+                    }
+                };
+
+                bgToggleBtn.addEventListener('click', () => toggleBgViewMode());
+
+                if (bgPrevBtn) {
+                    bgPrevBtn.addEventListener('click', () => {
+                        showBgSlide(currentBgIndex - 1);
+                        resetBgTimer();
+                    });
+                }
+
+                if (bgNextBtn) {
+                    bgNextBtn.addEventListener('click', () => {
+                        showBgSlide(currentBgIndex + 1);
+                        resetBgTimer();
+                    });
+                }
+
+                // PC向けキーボード操作（鑑賞モード中のみ有効）
+                document.addEventListener('keydown', (event) => {
+                    if (!document.body.classList.contains('bg-view-mode')) return;
+                    if (event.key === 'Escape') {
+                        toggleBgViewMode(false);
+                    } else if (event.key === 'ArrowRight') {
+                        showBgSlide(currentBgIndex + 1);
+                        resetBgTimer();
+                    } else if (event.key === 'ArrowLeft') {
+                        showBgSlide(currentBgIndex - 1);
+                        resetBgTimer();
                     }
                 });
             }
