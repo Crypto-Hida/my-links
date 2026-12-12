@@ -41,6 +41,7 @@
         
         html {
             background-color: var(--bg-color);
+            scroll-behavior: smooth;
         }
 
         body {
@@ -172,6 +173,71 @@
             opacity: 1;
             pointer-events: auto;
             transform: translateX(-50%) translateY(0);
+        }
+
+        /* --- 左上 ページ内ジャンプメニュー（A案） --- */
+        .nav-toggle {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 910;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background-color: rgba(24, 24, 24, 0.65);
+            color: #dddddd;
+            font-size: 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(6px);
+            transition: all 0.3s ease;
+        }
+        .nav-toggle:hover {
+            background-color: rgba(45, 45, 45, 0.9);
+            border-color: rgba(255, 255, 255, 0.5);
+            color: #ffffff;
+        }
+        .nav-menu {
+            position: fixed;
+            top: 68px;
+            left: 20px;
+            z-index: 910;
+            min-width: 190px;
+            padding: 8px;
+            border-radius: 10px;
+            background-color: rgba(20, 20, 20, 0.88);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65);
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            opacity: 0;
+            transform: translateY(-8px);
+            pointer-events: none;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+        .nav-menu.open {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+        .nav-menu a {
+            display: block;
+            padding: 10px 14px;
+            color: #e0e0e0;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: bold;
+            border-radius: 6px;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+        .nav-menu a:hover {
+            background-color: rgba(255, 255, 255, 0.12);
+            color: #ffffff;
         }
 
         /* --- プロフィール --- */
@@ -359,6 +425,7 @@
             padding-bottom: 8px;
             font-weight: bold;
             color: #ffffff;
+            scroll-margin-top: 24px;
         }
         .section-note {
             width: 100%;
@@ -735,6 +802,21 @@
         </div>
     </div>
 
+    <!-- 左上：ページ内ジャンプメニュー（A案） -->
+    <nav class="nav-controls" aria-label="ページ内メニュー">
+        <button type="button" id="nav-toggle" class="nav-toggle" aria-label="メニューを開く" aria-expanded="false" title="メニュー">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+        <div id="nav-menu" class="nav-menu" aria-hidden="true">
+            <a href="#">Top</a>
+            <a href="#about">About Me</a>
+            <a href="#history">History</a>
+            <a href="#pricing">Pricing / Guidelines</a>
+            <a href="#contact">Contact</a>
+            <a href="#sns">Store &amp; SNS</a>
+        </div>
+    </nav>
+
     <div class="profile-container load-fade-in delay-1">
         <!-- プロフィール画像（Lazy Load） -->
         <img src="profile.jpg" alt="Profile" class="profile-img" loading="lazy">
@@ -763,12 +845,12 @@
         </a>
     </div>
 
-    <h2 class="section-title fade-in">About Me</h2>
+    <h2 id="about" class="section-title fade-in">About Me</h2>
     <div class="profile-text fade-in">
         関東在住。幼少期の工作で培った空間構築力と視覚表現を軸に、動体撮影からプロダクトデザイン・制作まで手掛けるマルチクリエイター。
     </div>
 
-    <h2 class="section-title fade-in">History</h2>
+    <h2 id="history" class="section-title fade-in">History</h2>
     <p class="section-note fade-in">※公開可能な主な実績・活動の一部を掲載しています。</p>
     <ul class="timeline">
         <li class="fade-in">
@@ -810,7 +892,7 @@
     </ul>
 
     <!-- 折りたたみ式 料金ガイドライン -->
-    <h2 class="section-title fade-in">Pricing / Guidelines</h2>
+    <h2 id="pricing" class="section-title fade-in">Pricing / Guidelines</h2>
 
     <!-- 撮影依頼 -->
     <details class="guideline-accordion fade-in">
@@ -884,7 +966,7 @@
                 </ul>
             </div>
 
-<div class="guideline-block">
+            <div class="guideline-block">
                 <h3 class="guideline-heading">納品仕様・納期について</h3>
                 <ul class="guideline-list">
                     <li><strong>ファイル形式：</strong> WAV（48kHz / 24bit 等、ご指定の形式に対応）</li>
@@ -904,7 +986,7 @@
     </details>
 
     <!-- お問い合わせフォーム -->
-    <h2 class="section-title fade-in">Contact</h2>
+    <h2 id="contact" class="section-title fade-in">Contact</h2>
 
     <details class="guideline-accordion fade-in" open>
         <summary>ご依頼・お問い合わせフォーム</summary>
@@ -954,7 +1036,7 @@
     </p>
 
     <!-- 下部：ストア・専門記事メディア・日常SNSリンク（6つ） -->
-    <h2 class="section-title fade-in">Store, Articles & Other SNS</h2>
+    <h2 id="sns" class="section-title fade-in">Store, Articles &amp; Other SNS</h2>
     <div class="links-container fade-in" style="margin-bottom: 32px;">
         <a href="https://pixta.jp/@crypto_hida_photo" class="link-btn secondary" target="_blank" rel="noopener noreferrer">
             <i class="fa-solid fa-cart-shopping"></i>PIXTA (Photo Store)
@@ -969,7 +1051,7 @@
             <i class="fa-brands fa-instagram"></i>Instagram (Daily)
         </a>
         <a href="https://x.com/CryptoHida" class="link-btn secondary" target="_blank" rel="noopener noreferrer">
-            <i class="fa-brands fa-x-twitter"></i>X (Daily Life & Thoughts)
+            <i class="fa-brands fa-x-twitter"></i>X (Daily Life &amp; Thoughts)
         </a>
         <a href="https://youtube.com/@Crypto_Hida" class="link-btn secondary" target="_blank" rel="noopener noreferrer">
             <i class="fa-brands fa-youtube"></i>YouTube (Sub)
@@ -987,7 +1069,7 @@
         <p id="lightbox-caption" class="lightbox-caption"></p>
     </div>
 
-    <!-- JavaScript領域（スクロール検知 ＆ Lightbox制御 ＆ フォーム送信制御 ＆ 背景鑑賞制御） -->
+    <!-- JavaScript領域（スクロール検知 ＆ Lightbox制御 ＆ フォーム送信制御 ＆ 背景鑑賞制御 ＆ メニュー制御） -->
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             // 1. スクロール検知によるフェードイン処理
@@ -1217,6 +1299,48 @@
                         showBgSlide(currentBgIndex + 1); // 画面の右2/3クリックで次へ
                     }
                     resetBgTimer();
+                });
+            }
+
+            // 5. 左上 ページ内ジャンプメニューの開閉制御（A案）
+            const navToggleBtn = document.getElementById('nav-toggle');
+            const navMenu = document.getElementById('nav-menu');
+
+            if (navToggleBtn && navMenu) {
+                const setNavOpen = (isOpen) => {
+                    navMenu.classList.toggle('open', isOpen);
+                    navToggleBtn.setAttribute('aria-expanded', String(isOpen));
+                    navMenu.setAttribute('aria-hidden', String(!isOpen));
+                    navToggleBtn.setAttribute('aria-label', isOpen ? 'メニューを閉じる' : 'メニューを開く');
+                    const icon = navToggleBtn.querySelector('i');
+                    if (icon) {
+                        icon.className = isOpen ? 'fa-solid fa-xmark' : 'fa-solid fa-bars';
+                    }
+                };
+
+                navToggleBtn.addEventListener('click', (event) => {
+                    event.stopPropagation();
+                    setNavOpen(!navMenu.classList.contains('open'));
+                });
+
+                // メニュー内のリンクを押したら自動で閉じる
+                navMenu.querySelectorAll('a').forEach(link => {
+                    link.addEventListener('click', () => setNavOpen(false));
+                });
+
+                // メニューの外側をクリックしたら閉じる（右上の背景鑑賞ボタン押下時も連動して閉じる）
+                document.addEventListener('click', (event) => {
+                    if (!navMenu.classList.contains('open')) return;
+                    if (!event.target.closest('.nav-controls')) {
+                        setNavOpen(false);
+                    }
+                });
+
+                // PC向け：Escキーで閉じる
+                document.addEventListener('keydown', (event) => {
+                    if (event.key === 'Escape' && navMenu.classList.contains('open')) {
+                        setNavOpen(false);
+                    }
                 });
             }
         });
